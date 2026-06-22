@@ -1,0 +1,21 @@
+.stock-chart {
+  width: 100%;
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.stock-chart__svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.stock-chart__line {
+  will-change: stroke-dashoffset;
+  filter: drop-shadow(0 0 6px rgba(139, 26, 74, 0.5));
+}
+
+.stock-chart__fill {
+  will-change: opacity;
+}

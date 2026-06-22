@@ -1,0 +1,19 @@
+/* ================================================
+   APP — Root Layout Styles
+   ================================================ */
+
+.app {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.app__main {
+  position: relative;
+  z-index: var(--z-base);
+}
+
+/* Suspense fallback — invisible */
+.app__loading {
+  display: none;
+}

@@ -1,0 +1,249 @@
+.risk {
+  position: relative;
+  background-color: var(--color-bg);
+  overflow: hidden;
+}
+
+.risk .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Floating shield accent behind text/layout */
+.risk__shield-float {
+  position: absolute;
+  top: 10%;
+  right: 5%;
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 1;
+  filter: blur(1px);
+}
+
+.risk__grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+/* Left Column: Visuals */
+.risk__visuals {
+  grid-column: span 6;
+  position: relative;
+}
+
+.risk__image {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  height: 520px;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Chart card overlapping image */
+.risk__chart-card {
+  position: absolute;
+  bottom: -30px;
+  right: -20px;
+  width: 320px;
+  background: rgba(17, 17, 17, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5), 0 0 40px var(--color-wine-glow);
+  z-index: 3;
+}
+
+.risk__chart-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-xs);
+}
+
+.risk__chart-value {
+  color: #10b981; /* Green positive trend */
+}
+
+/* Right Column: Content */
+.risk__content {
+  grid-column: span 6;
+  display: flex;
+  flex-direction: column;
+}
+
+.risk__label {
+  font-family: var(--font-heading);
+  font-size: var(--fs-body-lg);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--color-accent);
+  text-transform: uppercase;
+}
+
+.risk__divider {
+  width: 80px;
+  height: 2px;
+  background-color: var(--color-primary);
+  margin-top: var(--space-xs);
+  margin-bottom: var(--space-sm);
+}
+
+.risk__heading {
+  font-family: var(--font-heading);
+  font-size: var(--fs-h2);
+  font-weight: 800;
+  color: var(--color-text);
+  margin: 0 0 var(--space-md) 0;
+  line-height: 1.1;
+  text-transform: capitalize;
+}
+
+.risk__text {
+  font-family: var(--font-body);
+  font-size: var(--fs-body-lg);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  margin: 0 0 var(--space-lg) 0;
+}
+
+/* Metrics Progress Bars */
+.risk__metrics {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.risk__metric {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.risk__metric-header {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.risk__metric-percentage {
+  color: var(--color-accent);
+}
+
+.risk__progress-bg {
+  width: 100%;
+  height: 6px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.risk__progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  border-radius: var(--radius-full);
+  width: 0%; /* Animates on scroll */
+}
+
+/* Tiers info cards */
+.risk__tiers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.risk__tier-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-sm);
+  transition: border-color 0.3s ease;
+}
+
+.risk__tier-item:hover {
+  border-color: rgba(74, 0, 31, 0.4);
+}
+
+.risk__tier-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  box-shadow: 0 0 10px var(--color-accent);
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.risk__tier-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.risk__tier-title {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.risk__tier-desc {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+/* Responsive details */
+@media (max-width: 1024px) {
+  .risk__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+  
+  .risk__visuals {
+    grid-column: span 12;
+    order: 2; /* Move image down on tablet/mobile */
+  }
+  
+  .risk__content {
+    grid-column: span 12;
+    order: 1;
+  }
+  
+  .risk__image {
+    height: 400px;
+  }
+
+  .risk__chart-card {
+    position: relative;
+    width: 100%;
+    bottom: 0;
+    right: 0;
+    margin-top: var(--space-sm);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5), 0 0 20px var(--color-wine-glow);
+  }
+  
+  .risk__heading {
+    font-size: var(--fs-h3);
+  }
+}
+
+@media (max-width: 768px) {
+  .risk__image {
+    height: 320px;
+  }
+}

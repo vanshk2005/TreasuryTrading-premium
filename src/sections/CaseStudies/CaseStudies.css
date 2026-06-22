@@ -1,0 +1,199 @@
+/* ================================================
+   CASE STUDIES SECTION
+   ================================================ */
+
+.case-studies {
+  position: relative;
+}
+
+/* Decorative */
+.case-studies__deco {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.06;
+}
+
+.case-studies__deco--1 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, var(--color-primary), transparent 70%);
+  top: -5%;
+  left: -8%;
+}
+
+.case-studies__deco--2 {
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, var(--color-accent), transparent 70%);
+  bottom: 10%;
+  right: -5%;
+}
+
+/* Header */
+.case-studies__header {
+  margin-bottom: var(--space-xl);
+}
+
+.case-studies__heading {
+  overflow: hidden;
+}
+
+/* Grid */
+.case-studies__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+/* Card */
+.case-studies__card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  transition: border-color var(--duration-normal) var(--ease-out),
+              box-shadow var(--duration-normal) var(--ease-out);
+}
+
+.case-studies__card:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-wine);
+}
+
+/* Image */
+.case-studies__image-wrapper {
+  position: relative;
+  height: 240px;
+  overflow: hidden;
+  will-change: clip-path;
+}
+
+.case-studies__image {
+  width: 100%;
+  height: 130%;
+  object-fit: cover;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.case-studies__card:hover .case-studies__image {
+  transform: scale(1.05) translate3d(0, 0, 0);
+}
+
+.case-studies__image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(17, 17, 17, 0.9) 100%);
+  pointer-events: none;
+}
+
+.case-studies__tag {
+  position: absolute;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  padding: 0.35rem 0.85rem;
+  background: rgba(74, 0, 31, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: var(--radius-full);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-white);
+}
+
+/* Content */
+.case-studies__content {
+  padding: var(--space-md);
+}
+
+.case-studies__client {
+  margin-bottom: var(--space-xs);
+  color: var(--color-text);
+}
+
+.case-studies__wine-line {
+  width: 40px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-primary));
+  margin-bottom: var(--space-sm);
+  border-radius: var(--radius-full);
+}
+
+.case-studies__section {
+  margin-bottom: var(--space-sm);
+}
+
+.case-studies__section-label {
+  display: block;
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 0.3rem;
+}
+
+/* Metrics */
+.case-studies__metrics {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 0;
+  margin-top: var(--space-sm);
+  border-top: 1px solid var(--color-border);
+}
+
+.case-studies__metric {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.case-studies__metric .animated-counter__value {
+  font-size: var(--fs-h3);
+}
+
+.case-studies__metric-label {
+  font-size: var(--fs-caption);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.case-studies__metric-arrow {
+  font-size: var(--fs-h4);
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.case-studies__metric-name {
+  display: block;
+  text-align: center;
+  margin-top: 0.25rem;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .case-studies__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .case-studies__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .case-studies__image-wrapper {
+    height: 200px;
+  }
+}

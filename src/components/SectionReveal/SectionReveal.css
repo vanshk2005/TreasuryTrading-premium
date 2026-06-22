@@ -1,0 +1,14 @@
+.section-reveal {
+  position: relative;
+  width: 100%;
+  padding-top: var(--space-section);
+  padding-bottom: var(--space-section);
+  will-change: transform, opacity;
+}
+
+@media (max-width: 768px) {
+  .section-reveal {
+    padding-top: calc(var(--space-section) * 0.7);
+    padding-bottom: calc(var(--space-section) * 0.7);
+  }
+}

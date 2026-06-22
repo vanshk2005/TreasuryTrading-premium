@@ -1,0 +1,62 @@
+/* ================================================
+   ANIMATED COUNTER — Scroll-triggered number
+   ================================================ */
+
+.animated-counter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  transform: translate3d(0, 0, 0);
+}
+
+.animated-counter--center {
+  align-items: center;
+  text-align: center;
+}
+
+/* ---- Display Number ---- */
+.animated-counter__value {
+  font-family: var(--font-heading);
+  font-size: var(--fs-counter);
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  background: linear-gradient(
+    135deg,
+    var(--color-text) 0%,
+    var(--color-text-secondary) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  user-select: none;
+}
+
+/* ---- Label ---- */
+.animated-counter__label {
+  font-family: var(--font-body);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}
+
+/* ---- Divider line ---- */
+.animated-counter__divider {
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-primary-light), transparent);
+  margin-top: 0.25rem;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .animated-counter {
+    align-items: center;
+    text-align: center;
+  }
+}

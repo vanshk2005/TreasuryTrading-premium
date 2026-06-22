@@ -1,0 +1,158 @@
+/* ================================================
+   MAGNETIC BUTTON — Interactive hover button
+   ================================================ */
+
+.magnetic-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  overflow: hidden;
+  text-decoration: none;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  transition: box-shadow var(--duration-normal) var(--ease-out),
+              transform var(--duration-fast) var(--ease-out);
+  user-select: none;
+  white-space: nowrap;
+  backface-visibility: hidden;
+}
+
+.magnetic-btn:hover {
+  transform: scale(1.03) translate3d(0, 0, 0);
+}
+
+.magnetic-btn:active {
+  transform: scale(0.98) translate3d(0, 0, 0);
+}
+
+/* ---- Variant: Primary ---- */
+.magnetic-btn--primary {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.magnetic-btn--primary:hover {
+  box-shadow: 0 0 40px var(--color-primary-glow),
+              0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* ---- Variant: Secondary ---- */
+.magnetic-btn--secondary {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+}
+
+.magnetic-btn--secondary:hover {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 30px var(--color-primary-glow),
+              inset 0 0 30px rgba(74, 0, 31, 0.1);
+}
+
+/* ---- Variant: Outline ---- */
+.magnetic-btn--outline {
+  background: transparent;
+  border: 1px solid var(--color-border-hover);
+}
+
+.magnetic-btn--outline:hover {
+  border-color: var(--color-primary-light);
+  box-shadow: 0 0 30px var(--color-primary-glow);
+  background: rgba(74, 0, 31, 0.08);
+}
+
+/* ---- Animated gradient border (shared overlay) ---- */
+.magnetic-btn::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    var(--color-primary),
+    var(--color-accent),
+    var(--color-primary-light),
+    var(--color-primary)
+  );
+  background-size: 300% 300%;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity var(--duration-normal) var(--ease-out);
+  animation: magnetic-btn-gradient-shift 4s ease infinite;
+  pointer-events: none;
+}
+
+.magnetic-btn:hover::before {
+  opacity: 1;
+}
+
+@keyframes magnetic-btn-gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* ---- Sizes ---- */
+.magnetic-btn--sm {
+  font-size: var(--fs-small);
+  padding: 0.5rem 1.2rem;
+}
+
+.magnetic-btn--md {
+  font-size: var(--fs-body);
+  padding: 0.75rem 2rem;
+}
+
+.magnetic-btn--lg {
+  font-size: var(--fs-body-lg);
+  padding: 1rem 2.8rem;
+}
+
+/* ---- Arrow Icon ---- */
+.magnetic-btn__arrow {
+  display: inline-flex;
+  align-items: center;
+  transition: transform var(--duration-normal) var(--ease-out);
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+.magnetic-btn:hover .magnetic-btn__arrow {
+  transform: translate3d(4px, 0, 0);
+}
+
+.magnetic-btn__arrow svg {
+  width: 1em;
+  height: 1em;
+}
+
+/* ---- Content wrapper ---- */
+.magnetic-btn__content {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .magnetic-btn--lg {
+    padding: 0.85rem 2.2rem;
+    font-size: var(--fs-body);
+  }
+}
